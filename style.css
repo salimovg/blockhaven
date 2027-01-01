@@ -1,0 +1,97 @@
+/* Blockhaven - the public pages Google's OAuth policy asks a production
+   app to have. Same world as the studio panel: black lacquer, one indigo
+   field, Archivo. Three short pages, no scripts, no tracking. */
+
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-weight: 100 900;
+  font-display: swap; src: url("archivo-latin.woff2") format("woff2");
+}
+
+:root {
+  --lacquer: #09090C;
+  --panel:   #101016;
+  --hairline:#23232F;
+  --rail:    #151B52;
+  --rail-edge:#2A3390;
+  --ink:     #F4F4F8;
+  --ink-dim: #9A9AAC;
+  --lamp:    #41E0D0;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--lacquer);
+  color: var(--ink);
+  font: 400 1rem/1.65 Archivo, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+/* The one signature move the panel lends these pages: the lit rail. */
+.rail {
+  background: linear-gradient(180deg, var(--rail-edge), var(--rail));
+  border-bottom: 1px solid var(--rail-edge);
+}
+
+.bar {
+  max-width: 62rem; margin: 0 auto; padding: 1.15rem 1.5rem;
+  display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+}
+
+.mark {
+  font-weight: 900; font-size: 1.0625rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink); text-decoration: none;
+}
+
+.bar nav { margin-left: auto; display: flex; gap: 1.35rem; }
+
+.bar nav a {
+  color: #C9CBEA; text-decoration: none; font-size: 0.875rem; font-weight: 600;
+}
+.bar nav a:hover, .bar nav a:focus-visible { color: #fff; text-decoration: underline; }
+
+main { max-width: 42rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+
+h1 {
+  font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 800; line-height: 1.1;
+  letter-spacing: -0.03em; margin: 0 0 0.4rem;
+}
+
+.lede { color: var(--ink-dim); font-size: 1.125rem; margin: 0 0 2.75rem; }
+
+h2 {
+  font-size: 1.0625rem; font-weight: 900; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--lamp);
+  margin: 2.75rem 0 0.75rem;
+}
+
+p, li { color: #D3D3DE; }
+li { margin-bottom: 0.4rem; }
+ul { padding-left: 1.15rem; }
+
+a { color: var(--lamp); }
+
+.card {
+  background: var(--panel); border: 1px solid var(--hairline);
+  border-radius: 10px; padding: 1.3rem 1.5rem; margin: 1.5rem 0;
+}
+
+.stamp {
+  color: var(--ink-dim); font-size: 0.8125rem;
+  border-top: 1px solid var(--hairline); margin-top: 3.5rem; padding-top: 1.25rem;
+}
+
+footer { border-top: 1px solid var(--hairline); }
+footer div {
+  max-width: 62rem; margin: 0 auto; padding: 1.6rem 1.5rem;
+  color: var(--ink-dim); font-size: 0.8125rem;
+  display: flex; gap: 1.25rem; flex-wrap: wrap;
+}
+footer a { color: var(--ink-dim); }
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color 120ms ease; }
+}

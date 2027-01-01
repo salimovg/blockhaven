@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Blockhaven</title>
+<meta name="description" content="What the Blockhaven Uploader accesses, what it keeps, and what it never does.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="rail"><div class="bar">
+  <a class="mark" href="./">Blockhaven</a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</div></header>
+<main>
+<h1>Privacy policy</h1>
+<p class="lede">Blockhaven Uploader is used by one person, on one YouTube
+channel — their own. This page says plainly what it touches.</p>
+
+<h2>Who this covers</h2>
+<p>The only person who signs in to Blockhaven Uploader is the operator of the
+Blockhaven YouTube channel. The application has no sign-up, no accounts and no
+other users. It collects nothing from visitors to this website: there are no
+cookies, no analytics and no scripts on these pages.</p>
+
+<h2>What it accesses</h2>
+<p>When the operator signs in with Google, the application asks for two
+permissions and no others:</p>
+<ul>
+  <li><code>youtube.upload</code> — to upload video files to the operator's own
+      YouTube channel.</li>
+  <li><code>youtube.readonly</code> — to read that same channel's own statistics
+      (views, subscribers, watch time, per-video figures).</li>
+</ul>
+<p>It never reads another channel's private data, never posts comments, never
+changes or deletes anything on the channel beyond adding the videos it uploads,
+and never asks for access to Gmail, Drive, Contacts or any other Google service.</p>
+
+<h2>What it keeps</h2>
+<div class="card">
+<p>The Google credential issued at sign-in — the refresh token — is stored as an
+encrypted secret in the operator's own private source-code repository, where it
+is used by the scheduled job that performs the uploads. It is not printed, not
+written to disk in plain text, and not sent anywhere except to Google.</p>
+</div>
+<p>The statistics read from the channel are stored in that same private
+repository as dated snapshots, so the dashboard can show change over time. They
+are figures about the channel itself, not about any viewer: the application
+never receives, requests or stores personal information about the people who
+watch the videos.</p>
+
+<h2>What it never does</h2>
+<ul>
+  <li>No data obtained through Google APIs is sold, rented or traded.</li>
+  <li>No such data is shared with any third party, or used for advertising,
+      profiling or training machine-learning models.</li>
+  <li>No human other than the operator reads it.</li>
+</ul>
+<p>Blockhaven Uploader's use of information received from Google APIs follows the
+<a href="https://developers.google.com/terms/api-services-user-data-policy"
+   rel="noopener">Google API Services User Data Policy</a>, including its Limited
+Use requirements.</p>
+
+<h2>Keeping it, and removing it</h2>
+<p>The credential is kept only while the channel is being published to. The
+operator can end the application's access at any time from
+<a href="https://myaccount.google.com/permissions" rel="noopener">their Google
+account's third-party access page</a>; doing so immediately stops all uploads and
+all reading of statistics. Deleting the stored secret removes the credential
+itself. Snapshots already taken are figures about the channel and are deleted
+with the repository.</p>
+
+<h2>Changes, and contact</h2>
+<p>If this policy changes, the date below changes with it. Questions can be sent
+through the <em>About</em> tab of the Blockhaven YouTube channel.</p>
+<p class="stamp">Last updated 2 January 2027.</p>
+</main>
+<footer><div>
+  <span>Blockhaven</span>
+  <a href="privacy.html">Privacy policy</a>
+  <a href="terms.html">Terms of service</a>
+</div></footer>
+</body>
+</html>
