@@ -29,11 +29,14 @@ from pathlib import Path
 
 AUTH = "https://accounts.google.com/o/oauth2/v2/auth"
 TOKEN = "https://oauth2.googleapis.com/token"
-# upload is what the pipeline needs; readonly lets the dashboard read the
-# channel's own stats with the same grant.
+# youtube covers uploading AND editing a video after the fact. The narrower
+# youtube.upload does not: it can put a video on the channel and then cannot
+# change its visibility, which is a trap, because publishing privately first
+# and flipping to public later is the normal way to work. yt-analytics gives
+# the dashboard the channel's own figures.
 SCOPES = [
-    "https://www.googleapis.com/auth/youtube.upload",
-    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/youtube",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
 
 PAGE = b"""<!doctype html><meta charset=utf-8><title>Done</title>
