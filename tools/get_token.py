@@ -57,6 +57,15 @@ def main():
                          "Actions secrets with gh, so they are never shown or copied")
     a = ap.parse_args()
 
+    # Before the sign-in, not after. Checking once the browser dance is done
+    # throws away a refresh token that cannot be fetched again without
+    # repeating the whole flow, which is exactly what happened the first
+    # time this ran on a machine without gh.
+    if a.github_repo and not shutil.which("gh"):
+        sys.exit("gh is not installed, so the secrets cannot be set for you.\n"
+                 "Run again without --github-repo: the three values are then\n"
+                 "printed for you to add by hand, and the sign-in is not wasted.")
+
     blob = json.loads(Path(a.client_secret).expanduser().read_text())
     conf = blob.get("installed") or blob.get("web")
     if not conf:
@@ -132,9 +141,6 @@ def main():
     if a.github_repo:
         # Piped to gh on stdin, so no value is printed, pasted, or left in
         # shell history. This is the path to prefer.
-        if not shutil.which("gh"):
-            sys.exit("gh is not installed; run again without --github-repo "
-                     "and add the secrets by hand")
         for name, value in secrets_out.items():
             r = subprocess.run(["gh", "secret", "set", name,
                                 "--repo", a.github_repo, "--body-file", "-"],
